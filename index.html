@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Quantum Console | 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --fb-blue: #039be5;
+            --fb-orange: #ffca28;
+            --bg: #02040a;
+            --card-bg: rgba(13, 17, 23, 0.8);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #e6edf3;
+            --text-dim: #8b949e;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(3, 155, 229, 0.15) 0%, transparent 35%),
+                radial-gradient(circle at 100% 100%, rgba(255, 202, 40, 0.1) 0%, transparent 35%);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* CONTAINER DESIGN 2026 */
+        .console-box {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--border);
+            border-radius: 32px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+        }
+
+        .header-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 24px;
+            background: linear-gradient(135deg, var(--fb-orange), #f57c00);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(245, 124, 0, 0.3);
+        }
+
+        h1 { font-size: 22px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.5px; }
+        .subtitle { font-size: 14px; color: var(--text-dim); margin-bottom: 32px; }
+
+        /* INPUTS STYLISÉS */
+        .field { margin-bottom: 20px; text-align: left; }
+        .field label { font-size: 11px; font-weight: 700; color: var(--fb-blue); text-transform: uppercase; margin-bottom: 8px; display: block; }
+        
+        input {
+            width: 100%;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 18px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus { border-color: var(--fb-blue); background: rgba(3, 155, 229, 0.05); }
+
+        /* BOUTON FUTURISTE */
+        .btn-main {
+            width: 100%;
+            padding: 16px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255,255,255,0.1); }
+
+        /* ÉCRANS D'ÉTAT */
+        .hidden { display: none; transform: scale(0.95); opacity: 0; }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            background: rgba(255, 202, 40, 0.1);
+            color: var(--fb-orange);
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .nid-box {
+            background: #000;
+            border-radius: 16px;
+            padding: 15px;
+            font-family: 'monospace';
+            color: var(--fb-orange);
+            font-size: 13px;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+            letter-spacing: 1px;
+        }
+
+        /* ANIMATION CHARGEMENT */
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="console-box">
+        
+        <div id="step-auth">
+            <div class="header-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M21 16.5C21 16.88 20.79 17.21 20.47 17.38L12.57 21.82C12.41 21.94 12.21 22 12 22C11.79 22 11.59 21.94 11.43 21.82L3.53 17.38C3.21 17.21 3 16.88 3 16.5V7.5C3 7.12 3.21 6.79 3.53 6.62L11.43 2.18C11.59 2.06 11.79 2 12 2C12.21 2 12.41 2.06 12.57 2.18L20.47 6.62C20.79 6.79 21 7.12 21 7.5V16.5Z"/></svg>
+            </div>
+            <h1>Firebase Sync</h1>
+            <p class="subtitle">Initialisation de l'instance sécurisée</p>
+
+            <div class="field">
+                <label>Email du projet</label>
+                <input type="email" id="email" placeholder="admin@pro-dev.io">
+            </div>
+            <div class="field">
+                <label>Clé d'accès</label>
+                <input type="password" id="pass" placeholder="••••••••">
+            </div>
+            <button class="btn-main" onclick="processLaunch()">Lancer le déploiement</button>
+        </div>
+
+        <div id="step-pending" class="hidden">
+            <div class="status-pill pulse">CONFIGURATION SERVEUR</div>
+            <h1>Déploiement lancé</h1>
+            <p class="subtitle">Votre ID de session aléatoire (NID) a été généré avec succès.</p>
+            
+            <div class="nid-box" id="display-nid">GENERATING...</div>
+
+            <p style="font-size: 12px; color: var(--text-dim);">
+                Accès effectif dans <span style="color:white">24 heures</span>.<br>
+                Vérification automatique active.
+            </p>
+        </div>
+
+        <div id="step-success" class="hidden">
+            <div class="status-pill" style="background:rgba(0,230,118,0.1); color:#00e676">SYSTÈME ACTIF</div>
+            <h1>Connexion établie</h1>
+            <p class="subtitle">Les ressources Firebase Quantum sont maintenant débloquées.</p>
+            
+            <div class="nid-box" style="color:#00e676; border-color:#00e676" id="success-nid"></div>
+
+            <button class="btn-main" style="background:#161b22; color:white;" onclick="reset()">Fermer la session</button>
+        </div>
+
+    </div>
+
+    <script>
+        const T_24 = 24 * 60 * 60 * 1000;
+        const T_48 = 48 * 60 * 60 * 1000;
+
+        function generateNID() {
+            // Génération d'un ID type 2026 (Hex + Timestamp)
+            const parts = [
+                Math.random().toString(16).substring(2, 8).toUpperCase(),
+                Date.now().toString(16).substring(8).toUpperCase(),
+                "FBX"
+            ];
+            return `NID-${parts.join('-')}`;
+        }
+
+        function processLaunch() {
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('pass').value;
+
+            if(!email.includes('@') || pass.length < 4) {
+                alert("Erreur de protocole : Veuillez remplir tous les champs.");
+                return;
+            }
+
+            const session = {
+                email: email,
+                nid: generateNID(),
+                startTime: Date.now()
+            };
+
+            localStorage.setItem('fb_2026_session', JSON.stringify(session));
+            refreshUI();
+        }
+
+        function refreshUI() {
+            const data = localStorage.getItem('fb_2026_session');
+            if(!data) return;
+
+            const session = JSON.parse(data);
+            const elapsed = Date.now() - session.startTime;
+
+            const views = ['step-auth', 'step-pending', 'step-success'];
+            views.forEach(v => document.getElementById(v).classList.add('hidden'));
+
+            if(elapsed >= T_48) {
+                reset();
+            } else if (elapsed >= T_24) {
+                // ÉCRAN SUCCÈS
+                document.getElementById('step-success').classList.remove('hidden');
+                document.getElementById('success-nid').innerText = session.nid;
+            } else {
+                // ÉCRAN ATTENTE
+                document.getElementById('step-pending').classList.remove('hidden');
+                document.getElementById('display-nid').innerText = session.nid;
+            }
+        }
+
+        function reset() {
+            localStorage.removeItem('fb_2026_session');
+            window.location.reload();
+        }
+
+        window.onload = refreshUI;
+    </script>
+</body>
+</html>
